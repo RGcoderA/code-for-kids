@@ -1,5 +1,5 @@
-# Cloudflare Workers + static assets (Workers Builds / `npx wrangler deploy`)
-# Dashboard: build = `npm run build`, deploy = `npx wrangler deploy`, root = /
+# Cloudflare Workers + static assets
+# Dashboard: build = `npm run build`, deploy = `npx wrangler deploy`
 name = "code-for-kids"
 main = "worker.ts"
 compatibility_date = "2025-11-28"
@@ -7,14 +7,9 @@ compatibility_date = "2025-11-28"
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-# React Router client routes → index.html
 not_found_handling = "single-page-application"
-# Run this Worker first so /api/help-kat is not served as a static 404
-run_worker_first = true
+# Only run the Worker for the API — static files (images, JS, CSS) are served directly
+run_worker_first = ["/api/*"]
 
-# Secrets (Workers → Settings → Variables / Secrets — never commit values):
-#   GEMINI_API_KEY, XAI_API_KEY
-# Optional: GEMINI_MODEL, XAI_MODEL, GROK_API_KEY
-#
-# Build-time vars for Supabase (Workers Builds env, available at `npm run build`):
-#   VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY
+# Secrets: GEMINI_API_KEY, XAI_API_KEY
+# Build vars: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY

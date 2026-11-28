@@ -1,7 +1,6 @@
 /**
- * Cloudflare Worker entry for Code for Kids.
- * - POST /api/help-kat → Help Kat (Gemini / Grok)
- * - everything else → static assets from dist/ (SPA)
+ * Cloudflare Worker — only handles Help Kat API.
+ * Static files (including /illustrations/*.png) are served by Assets automatically.
  */
 import { handleHelpKat, handleHelpKatOptions, type HelpKatEnv } from './api/help-kat-handler.ts'
 
@@ -13,6 +12,7 @@ export default {
     async fetch(request: Request, env: Env): Promise<Response> {
         const url = new URL(request.url)
 
+        // With run_worker_first = ["/api/*"], this Worker mainly sees API calls.
         if (url.pathname === '/api/help-kat' || url.pathname === '/api/help-kat/') {
             if (request.method === 'OPTIONS') {
                 return handleHelpKatOptions(request)
@@ -23,7 +23,7 @@ export default {
             return new Response('Method Not Allowed', { status: 405 })
         }
 
-        // Serve Vite build (React Router SPA fallback via not_found_handling)
+        // Fallback: serve static assets / SPA
         return env.ASSETS.fetch(request)
     },
 }
