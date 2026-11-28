@@ -1,0 +1,11 @@
+# Cloudflare Pages — https://developers.cloudflare.com/pages/
+name = "code-for-kids"
+compatibility_date = "2025-03-01"
+pages_build_output_dir = "dist"
+
+# Secrets (set in dashboard or CLI — never commit values):
+#   GEMINI_API_KEY, XAI_API_KEY
+# Optional: GEMINI_MODEL, XAI_MODEL, GROK_API_KEY
+#
+# Build-time vars for Supabase (Pages → Settings → Environment variables):
+#   VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY

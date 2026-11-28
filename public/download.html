@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Download Code for Kids</title>
+  <style>
+    :root {
+      --navy: #0B132B;
+      --midnight: #1C2541;
+      --steel: #3A506B;
+      --teal: #5BC0BE;
+      --aqua: #6FFFE9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(91,192,190,0.25), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 90% 80%, rgba(111,255,233,0.18), transparent 50%),
+        var(--navy);
+      color: var(--aqua);
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+    .card {
+      width: min(520px, 100%);
+      background: var(--midnight);
+      border: 2px solid var(--teal);
+      border-radius: 28px;
+      padding: 2rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      letter-spacing: -0.03em;
+      color: var(--aqua);
+    }
+    h2 {
+      margin: 1.4rem 0 0.4rem;
+      font-size: 1.05rem;
+      color: var(--aqua);
+      text-align: left;
+    }
+    p { color: var(--teal); line-height: 1.5; margin: 0.85rem 0 0; }
+    .meta { font-size: 0.92rem; color: #9bb8b7; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    pre {
+      text-align: left;
+      background: #0B132B;
+      border: 1px solid #3A506B;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      color: #6FFFE9;
+      overflow-x: auto;
+      margin: 0.5rem 0 0;
+    }
+    a.btn {
+      display: inline-block;
+      margin-top: 1.35rem;
+      background: var(--aqua);
+      color: var(--navy);
+      font-weight: 800;
+      text-decoration: none;
+      padding: 0.95rem 1.45rem;
+      border-radius: 16px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 8px 24px rgba(111,255,233,0.25);
+    }
+    a.btn:hover { transform: translateY(-1px); }
+    a.btn.secondary {
+      background: transparent;
+      color: var(--aqua);
+      border: 2px solid var(--teal);
+      box-shadow: none;
+      margin-left: 0.5rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+    .status {
+      margin-top: 1rem;
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--aqua);
+    }
+    ol {
+      text-align: left;
+      margin: 0.75rem 0 0;
+      padding-left: 1.2rem;
+      color: #b7d4d3;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Code for Kids</h1>
+    <p>Download the full project zip, then run it locally and add your AI keys.</p>
+    <p class="meta">Direct link: <code>/download.html</code> · Zip: <code>/code-for-kids.zip</code></p>
+    <div class="actions">
+      <a class="btn" id="dl" href="/code-for-kids.zip" download="code-for-kids.zip">Download zip</a>
+      <a class="btn secondary" href="/">Open app</a>
+    </div>
+    <p class="status" id="status">Preparing download…</p>
+
+    <h2>Setup</h2>
+    <ol>
+      <li>Unzip the file</li>
+      <li>Run <code>npm install</code></li>
+      <li>Copy <code>.env.example</code> → <code>.env</code></li>
+      <li>Run <code>npm run dev</code> and open the local URL</li>
+    </ol>
+
+    <h2>API keys (Help Kat)</h2>
+    <p class="meta" style="text-align:left">Put keys in <code>.env</code> (never use a <code>VITE_</code> prefix). Restart after saving.</p>
+    <pre>GEMINI_API_KEY=your_gemini_key
+XAI_API_KEY=your_xai_key</pre>
+    <p class="meta" style="text-align:left">Gemini is tried first, then Grok. Without keys, Help Kat still answers in demo mode. For the published Cursor app, add the same names under Secrets — don’t paste keys into chat.</p>
+  </div>
+  <script>
+    const status = document.getElementById('status');
+    const a = document.getElementById('dl');
+    function startDownload() {
+      try {
+        a.click();
+        status.textContent = 'Download started. If nothing appeared, click Download zip.';
+      } catch (err) {
+        status.textContent = 'Click Download zip to save the file.';
+      }
+    }
+    setTimeout(startDownload, 350);
+  </script>
+</body>
+</html>

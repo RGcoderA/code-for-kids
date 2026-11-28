@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+/*
+  Brand palette:
+  #0B132B  deep navy
+  #1C2541  midnight
+  #3A506B  steel
+  #5BC0BE  teal
+  #6FFFE9  aqua
+*/
+
+@theme {
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Segoe UI", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Segoe UI", system-ui, sans-serif;
+
+  --color-navy: #0b132b;
+  --color-midnight: #1c2541;
+  --color-steel: #3a506b;
+  --color-teal: #5bc0be;
+  --color-aqua: #6fffe9;
+
+  --color-sky: #5bc0be;
+  --color-sky-dark: #3a506b;
+  --color-coral: #6fffe9;
+  --color-coral-dark: #5bc0be;
+  --color-mint: #5bc0be;
+  --color-mint-dark: #3a506b;
+  --color-sun: #6fffe9;
+  --color-sun-dark: #5bc0be;
+  --color-ink: #0b132b;
+  --color-slate-soft: #3a506b;
+  --color-cream: #e8f8f7;
+  --color-panel: #ffffff;
+  --color-workspace: #d9f5f3;
+
+  /* Remap Tailwind sky scale → teal/aqua brand */
+  --color-sky-50: #eefbfa;
+  --color-sky-100: #d5f7f4;
+  --color-sky-200: #a8ebe7;
+  --color-sky-300: #6fffe9;
+  --color-sky-400: #5bc0be;
+  --color-sky-500: #5bc0be;
+  --color-sky-600: #3a9e9c;
+  --color-sky-700: #3a506b;
+  --color-sky-800: #1c2541;
+  --color-sky-900: #0b132b;
+  --color-sky-950: #0b132b;
+
+  /* Emerald → teal for success / mint buttons */
+  --color-emerald-50: #eefbfa;
+  --color-emerald-100: #d5f7f4;
+  --color-emerald-200: #a8ebe7;
+  --color-emerald-300: #6fffe9;
+  --color-emerald-400: #5bc0be;
+  --color-emerald-500: #5bc0be;
+  --color-emerald-600: #3a9e9c;
+  --color-emerald-700: #3a506b;
+  --color-emerald-800: #1c2541;
+  --color-emerald-900: #0b132b;
+
+  /* Orange / amber accents → aqua + teal */
+  --color-orange-50: #eefbfa;
+  --color-orange-100: #d5f7f4;
+  --color-orange-200: #a8ebe7;
+  --color-orange-300: #6fffe9;
+  --color-orange-400: #5bc0be;
+  --color-orange-500: #5bc0be;
+  --color-orange-600: #3a9e9c;
+  --color-orange-700: #3a506b;
+  --color-orange-800: #1c2541;
+  --color-orange-900: #0b132b;
+
+  --color-amber-50: #eefbfa;
+  --color-amber-100: #d5f7f4;
+  --color-amber-200: #a8ebe7;
+  --color-amber-300: #6fffe9;
+  --color-amber-400: #5bc0be;
+  --color-amber-500: #5bc0be;
+  --color-amber-600: #3a9e9c;
+  --color-amber-700: #3a506b;
+  --color-amber-800: #1c2541;
+  --color-amber-900: #0b132b;
+
+  /* Slate neutrals nudged toward navy/steel */
+  --color-slate-50: #f4f7fb;
+  --color-slate-100: #e6ecf4;
+  --color-slate-200: #c5d0de;
+  --color-slate-300: #9aabc0;
+  --color-slate-400: #6b7f97;
+  --color-slate-500: #3a506b;
+  --color-slate-600: #3a506b;
+  --color-slate-700: #1c2541;
+  --color-slate-800: #1c2541;
+  --color-slate-900: #0b132b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background:
+    radial-gradient(ellipse 70% 45% at 8% -5%, rgba(111, 255, 233, 0.28) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 40% at 95% 5%, rgba(91, 192, 190, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 35% at 50% 100%, rgba(58, 80, 107, 0.22) 0%, transparent 45%),
+    linear-gradient(180deg, #e8f4f4 0%, #dfe8f0 45%, #d5e4ec 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-display);
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes celebrate {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.08) rotate(-3deg);
+  }
+  50% {
+    transform: scale(1.12) rotate(3deg);
+  }
+  75% {
+    transform: scale(1.06) rotate(-2deg);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.animate-pop {
+  animation: pop-in 0.45s ease-out both;
+}
+
+.animate-celebrate {
+  animation: celebrate 0.7s ease-in-out;
+}
+
+.animate-float {
+  animation: float-soft 3.5s ease-in-out infinite;
+}
+
+/* Blockly tweaks — avoid fixed widths that clip labels / break resize */
+.blocklyMainBackground {
+  stroke: none !important;
+}
+
+.blocklySvg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.blocklyToolboxDiv {
+  background: #ffffff !important;
+  border-right: 3px solid #5bc0be !important;
+  font-family: var(--font-body) !important;
+  width: auto !important;
+  min-width: 108px !important;
+  max-width: 148px !important;
+}
+
+.blocklyToolboxContents {
+  padding: 4px 0 !important;
+}
+
+.blocklyTreeRow {
+  border-radius: 10px !important;
+  margin: 3px 6px !important;
+  padding: 6px 8px !important;
+  height: auto !important;
+  line-height: 1.2 !important;
+}
+
+.blocklyTreeLabel {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.blocklyFlyoutBackground {
+  fill: #eefbfa !important;
+}
+
+.blocklyWidgetDiv,
+.blocklyDropDownDiv {
+  z-index: 60 !important;
+}
+
+.monaco-editor,
+.monaco-editor .margin,
+.monaco-editor-background {
+  border-radius: 0 0 16px 16px;
+}
+
+/* Full-height studio that reflows when banners appear */
+.studio-route {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: calc(100dvh - var(--cfk-nav-height, 72px));
+  max-height: calc(100dvh - var(--cfk-nav-height, 72px));
+  overflow: hidden;
+}
+
+.studio-shell {
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: 10px;
+  min-height: 0;
+  height: 100%;
+}
+
+.studio-grid > .blockly-panel {
+  grid-row: 1 / span 2;
+  min-height: 0;
+}
+
+.blockly-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: rgba(232, 251, 250, 0.45);
+}
+
+@media (max-width: 1024px) {
+  .studio-route {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .studio-shell {
+    height: auto;
+    overflow: visible;
+  }
+
+  .studio-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(360px, 52vh) minmax(200px, 28vh) minmax(200px, 28vh);
+    height: auto;
+  }
+
+  .studio-grid > .blockly-panel {
+    grid-row: auto;
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 640px) {
+  .blocklyToolboxDiv {
+    min-width: 92px !important;
+    max-width: 112px !important;
+  }
+
+  .studio-grid {
+    grid-template-rows: minmax(320px, 48vh) minmax(180px, 26vh) minmax(200px, 30vh);
+    gap: 8px;
+  }
+}

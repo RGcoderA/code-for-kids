@@ -1,0 +1,6 @@
+# Used by `npm run pages:dev` (Wrangler). Copy to `.dev.vars` — do not commit.
+GEMINI_API_KEY=
+XAI_API_KEY=
+# GROK_API_KEY=
+# GEMINI_MODEL=gemini-2.0-flash
+# XAI_MODEL=grok-2-latest
