@@ -1,11 +1,20 @@
-# Cloudflare Pages — https://developers.cloudflare.com/pages/
+# Cloudflare Workers + static assets (Workers Builds / `npx wrangler deploy`)
+# Dashboard: build = `npm run build`, deploy = `npx wrangler deploy`, root = /
 name = "code-for-kids"
-compatibility_date = "2025-03-01"
-pages_build_output_dir = "dist"
+main = "worker.ts"
+compatibility_date = "2025-11-28"
 
-# Secrets (set in dashboard or CLI — never commit values):
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+# React Router client routes → index.html
+not_found_handling = "single-page-application"
+# Run this Worker first so /api/help-kat is not served as a static 404
+run_worker_first = true
+
+# Secrets (Workers → Settings → Variables / Secrets — never commit values):
 #   GEMINI_API_KEY, XAI_API_KEY
 # Optional: GEMINI_MODEL, XAI_MODEL, GROK_API_KEY
 #
-# Build-time vars for Supabase (Pages → Settings → Environment variables):
+# Build-time vars for Supabase (Workers Builds env, available at `npm run build`):
 #   VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY
